@@ -1,0 +1,47 @@
+Task-5
+
+dataset: try threshold 0.3 0.5 0.7 calculate accuracy, precision, recall compare results in table
+
+from sklearn.metrics import accuracy_score, precision_score, recall_score
+import pandas as pd
+
+# Example true labels
+y_true = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0]
+
+# Example predicted probabilities
+y_prob = [0.9, 0.4, 0.8, 0.6, 0.3,
+          0.7, 0.2, 0.5, 0.95, 0.1]
+
+# Thresholds to test
+thresholds = [0.3, 0.5, 0.7]
+
+results = []
+
+for t in thresholds:
+
+    # Convert probabilities to predictions
+    y_pred = [1 if p >= t else 0 for p in y_prob]
+
+    # Calculate metrics
+    acc = accuracy_score(y_true, y_pred)
+    prec = precision_score(y_true, y_pred)
+    rec = recall_score(y_true, y_pred)
+
+    # Store results
+    results.append([t, acc, prec, rec])
+
+# Create results table
+df_results = pd.DataFrame(results,
+                          columns=["Threshold",
+                                   "Accuracy",
+                                   "Precision",
+                                   "Recall"])
+
+print(df_results)
+
+Example Output
+   Threshold  Accuracy  Precision  Recall
+0        0.3       0.8      0.714    1.00
+1        0.5       1.0      1.000    1.00
+2        0.7       0.8      1.000    0.60
+

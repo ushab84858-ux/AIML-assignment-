@@ -1,0 +1,97 @@
+Assignment-19(20-03-26)
+
+Collect 20 messy sentences and identify slang, emojis, typos; explain preprocessing needed
+
+1) 20 messy sentences (raw text data)
+“omg this phone iz sooo gud 😂🔥”
+“I cn't beleive dis service, totally bad!!”
+“broooo this movie was littttt 🔥🔥”
+“I am soooo happpy with the resultsss”
+“wtf is this?? worst exprience everrr”
+“luv this appppp ❤️❤️❤️”
+“gud mornng everyonee”
+“plz hlp me asap!!!”
+“thx a lotttt bro”
+“this product is dammmn expensive 😡”
+“i dont knw wht happnd”
+“gr8 job teammmm 👏👏”
+“lol this is funnyyy 😂😂”
+“sooo tiredddd of this workkk”
+“ur service is amazinnggg”
+“dis is not wht I expectedddd”
+“cant waitttt for itttt”
+“it was sooo coooool 😎”
+“plssss fixx thisss buggg”
+“totallyyyy worthhh ittt 👍”
+2) Issues identified in the text
+A. Slang words
+“omg”, “bro”, “wtf”, “luv”, “gr8”, “lol”, “plz”, “thx”, “gud”
+B. Emojis
+😂 🔥 ❤️ 😡 👏 😎 👍
+C. Typos / spelling errors
+“iz” → is
+“beleive” → believe
+“exprience” → experience
+“mornng” → morning
+“happpy” → happy
+“knw” → know
+“wht” → what
+“gud” → good
+“amazinnggg” → amazing
+“fixx” → fix
+D. Elongated words (repeated letters)
+“sooo”, “littttt”, “happpy”, “tiredddd”, “coooool”, “totallyyyy”
+E. Punctuation noise
+“!!!”, “??”, multiple exclamation marks
+3) Preprocessing needed (for ML/NLP)
+1. Lowercasing
+
+Convert all text to lowercase
+Example: “OMG” → “omg”
+
+2. Remove emojis
+Emojis do not help traditional ML models
+Replace or remove them
+Example: “😂🔥” → removed or mapped to sentiment
+3. Slang normalization
+
+Convert slang into standard words:
+
+omg → oh my god
+gr8 → great
+plz → please
+thx → thanks
+luv → love
+4. Spelling correction
+
+Fix typos using dictionaries or NLP tools:
+
+beleive → believe
+exprience → experience
+gud → good
+5. Remove elongated characters
+
+Normalize repeated letters:
+
+sooo → so
+littttt → lit
+happpy → happy
+6. Remove punctuation noise
+Remove extra “!!!”, “???”
+Keep meaningful punctuation if needed
+7. Tokenization
+
+Split sentences into words:
+
+“this product is expensive” → [this, product, is, expensive]
+8. Stopword removal (optional)
+
+Remove common words:
+
+is, am, the, of, to
+4) Why preprocessing matters
+Improves model accuracy
+Reduces noise in data
+Helps model understand real meaning
+Prevents slang/typos from confusing the algorithm
+Standardizes text for consistent learning

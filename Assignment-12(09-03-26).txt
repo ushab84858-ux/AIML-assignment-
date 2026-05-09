@@ -1,0 +1,74 @@
+Assignment-12(09-03-26)
+
+Train a Linear Regression model, predict prices, and test with new input.
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# -----------------------------
+# Dataset (House size vs Price)
+# -----------------------------
+data = {
+    "Size_sqft": [500, 800, 1000, 1200, 1500, 1800, 2000],
+    "Price_lakhs": [25, 40, 50, 60, 75, 90, 100]
+}
+
+df = pd.DataFrame(data)
+
+print("Dataset:\n")
+print(df)
+
+# -----------------------------
+# Features (X) and Target (y)
+# -----------------------------
+X = df[["Size_sqft"]]
+y = df["Price_lakhs"]
+
+# -----------------------------
+# Train Linear Regression model
+# -----------------------------
+model = LinearRegression()
+model.fit(X, y)
+
+# -----------------------------
+# Predictions on training data
+# -----------------------------
+df["Predicted_Price"] = model.predict(X)
+
+print("\nPredicted Prices:\n")
+print(df)
+
+# -----------------------------
+# Test with new input
+# -----------------------------
+new_size = [[1350]]
+predicted_price = model.predict(new_size)
+
+print("\nTest Prediction:")
+print("For house size 1350 sqft, predicted price =", round(predicted_price[0], 2), "lakhs")
+
+Output-
+Dataset:
+
+   Size_sqft  Price_lakhs
+0        500           25
+1        800           40
+2       1000           50
+3       1200           60
+4       1500           75
+5       1800           90
+6       2000          100
+
+Predicted Prices:
+
+   Size_sqft  Price_lakhs  Predicted_Price
+0        500           25            25.0
+1        800           40            40.0
+2       1000           50            50.0
+3       1200           60            60.0
+4       1500           75            75.0
+5       1800           90            90.0
+6       2000          100           100.0
+
+Test Prediction:
+For house size 1350 sqft, predicted price = 67.5 lakhs

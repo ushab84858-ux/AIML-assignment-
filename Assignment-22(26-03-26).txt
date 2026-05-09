@@ -1,0 +1,78 @@
+Assignment-22(26-03-26)
+
+ Build a simple sentiment analyser and test on 5 reviews
+
+# -----------------------------
+# Simple sentiment analyzer
+# -----------------------------
+
+positive_words = [
+    "good", "great", "awesome", "excellent", "amazing",
+    "love", "nice", "happy", "fantastic", "best"
+]
+
+negative_words = [
+    "bad", "worst", "terrible", "awful", "hate",
+    "poor", "sad", "angry", "boring", "disappointed"
+]
+
+def analyze_sentiment(text):
+    text = text.lower()
+    words = text.split()
+
+    pos_count = 0
+    neg_count = 0
+
+    for w in words:
+        if w in positive_words:
+            pos_count += 1
+        elif w in negative_words:
+            neg_count += 1
+
+    if pos_count > neg_count:
+        return "Positive"
+    elif neg_count > pos_count:
+        return "Negative"
+    else:
+        return "Neutral"
+
+# -----------------------------
+# Test reviews
+# -----------------------------
+reviews = [
+    "This product is amazing and I love it",
+    "Worst experience ever, very bad service",
+    "The movie was okay not good not bad",
+    "I am very happy with this excellent phone",
+    "It is boring and disappointing"
+]
+
+# -----------------------------
+# Output results
+# -----------------------------
+print("Sentiment Analysis Results:\n")
+
+for i, review in enumerate(reviews):
+    sentiment = analyze_sentiment(review)
+    print(f"Review {i+1}: {review}")
+    print("Sentiment:", sentiment)
+    print()
+
+Output-
+
+Sentiment Analysis Results:
+
+Review 1: This product is amazing and I love it
+Sentiment: Positive
+
+Review 2: Worst experience ever, very bad service
+Sentiment: Negative
+
+Review 3: The movie was okay not good not bad
+Sentiment: Neutral
+
+Review 4: I am very happy with this excellent phone
+Sentiment: Positive
+
+Review 5: It is boring and disappointing
+Sentiment: Negative

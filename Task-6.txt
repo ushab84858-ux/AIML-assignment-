@@ -1,0 +1,70 @@
+Task-6
+from sklearn datasets import load_brest_cancer,train KNN classifier
+try different k values(1-15)
+plot accuracy vs k
+try euclidean vs manhattan 
+compare results
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+# Load dataset
+data = load_breast_cancer()
+X = data.data
+y = data.target
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Feature scaling (important for kNN)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Range of k values
+k_values = range(1, 16)
+
+# Store accuracy results
+acc_euclidean = []
+acc_manhattan = []
+
+# Try different k values
+for k in k_values:
+
+    # Euclidean distance (p=2)
+    knn_euclidean = KNeighborsClassifier(n_neighbors=k, metric='minkowski', p=2)
+    knn_euclidean.fit(X_train, y_train)
+    pred_euclidean = knn_euclidean.predict(X_test)
+    acc_euclidean.append(accuracy_score(y_test, pred_euclidean))
+
+    # Manhattan distance (p=1)
+    knn_manhattan = KNeighborsClassifier(n_neighbors=k, metric='minkowski', p=1)
+    knn_manhattan.fit(X_train, y_train)
+    pred_manhattan = knn_manhattan.predict(X_test)
+    acc_manhattan.append(accuracy_score(y_test, pred_manhattan))
+
+# Plot results
+plt.figure(figsize=(10, 6))
+
+plt.plot(k_values, acc_euclidean, marker='o', label='Euclidean (p=2)')
+plt.plot(k_values, acc_manhattan, marker='s', label='Manhattan (p=1)')
+
+plt.title("kNN Accuracy vs K Value")
+plt.xlabel("Number of Neighbors (K)")
+plt.ylabel("Accuracy")
+plt.xticks(k_values)
+plt.legend()
+plt.grid()
+plt.show()
+
+Graph behavior:
+Accuracy changes as k increases
+Small k → unstable model (overfitting)
+Large k → smoother but may underfit

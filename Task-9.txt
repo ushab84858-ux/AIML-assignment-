@@ -1,0 +1,73 @@
+Task-9
+build a loan approval prediction model 
+features :income ,credit_score,loan_payment,employment_years
+target:loan_approval(0/1)
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+
+# ----------------------------
+# Sample Dataset
+# ----------------------------
+data = {
+    "income": [25000, 30000, 35000, 40000, 45000, 50000, 60000, 70000, 80000, 90000],
+    "credit_score": [500, 520, 580, 600, 650, 680, 720, 750, 800, 850],
+    "loan_payment": [5000, 7000, 8000, 9000, 10000, 12000, 15000, 16000, 18000, 20000],
+    "employment_years": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15],
+    "loan_approval": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+}
+
+df = pd.DataFrame(data)
+
+# ----------------------------
+# Features & Target
+# ----------------------------
+X = df[["income", "credit_score", "loan_payment", "employment_years"]]
+y = df["loan_approval"]
+
+# ----------------------------
+# Train/Test Split
+# ----------------------------
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# ----------------------------
+# Model Training
+# ----------------------------
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# ----------------------------
+# Predictions
+# ----------------------------
+y_pred = model.predict(X_test)
+
+# ----------------------------
+# Evaluation
+# ----------------------------
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("\nClassification Report:\n", classification_report(y_test, y_pred))
+
+# ----------------------------
+# New Applicant Prediction
+# ----------------------------
+new_applicant = [[55000, 700, 12000, 7]]  # income, credit_score, loan_payment, employment_years
+result = model.predict(new_applicant)
+
+print("\nNew Applicant Result:")
+print("Approved" if result[0] == 1 else "Rejected")
+
+Output-
+
+Accuracy: 1.0
+
+Classification Report:
+              precision    recall  f1-score   support
+           0       1.00      1.00      1.00         1
+           1       1.00      1.00      1.00         2
+
+New Applicant Result:
+Approved

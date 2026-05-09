@@ -1,0 +1,84 @@
+Assignment-25(30-03-26)
+
+Write prompts for resume, business idea, study plan and compare weak vs strong prompts
+
+1. Resume Writing
+Weak prompt
+
+“Write my resume.”
+
+Problems:
+
+No job role specified
+No skills or experience provided
+No target industry
+Output will be generic
+Strong prompt
+
+“Write a one-page resume for a junior data analyst applying for entry-level roles. I have a bachelor’s degree in computer science, know Python, SQL, and Excel, and have completed a project analyzing retail sales data. Make it ATS-friendly and include a professional summary, skills section, project section, and education.”
+
+Why it is better:
+
+Clear role and career level
+Specific skills and experience
+Defined format requirements
+Better targeting for job applications
+2. Business Idea Generation
+Weak prompt
+
+“Give me a business idea.”
+
+Problems:
+
+No budget, audience, or industry
+Too broad to be useful
+Likely generic output
+Strong prompt
+
+“Suggest 5 low-budget business ideas ($1,000–$5,000) in India targeting college students. Focus on online or digital-first businesses. For each idea, include target audience, revenue model, and first steps to start.”
+
+Why it is better:
+
+Defines budget constraints
+Specifies geography and audience
+Requests structured output
+Makes ideas actionable
+3. Study Plan
+Weak prompt
+
+“Make a study plan for me.”
+
+Problems:
+
+No subject specified
+No timeline or goals
+No study constraints
+Strong prompt
+
+“Create a 4-week study plan to learn Python programming from scratch. I can study 2 hours per day. Include weekly goals, daily tasks, practice exercises, and learning resources. Assume I am preparing for a beginner coding interview.”
+
+Why it is better:
+
+Clear timeframe
+Defined daily effort
+Specific learning goal
+Structured breakdown requested
+4. Interview Preparation
+Weak prompt
+
+“Help me prepare for an interview.”
+
+Problems:
+
+No job role or level
+No topics specified
+No direction for output
+Strong prompt
+
+“Help me prepare for a software engineer interview with 2–3 years of experience. Focus on data structures, system design basics, and behavioral questions. Provide sample questions and model answers.”
+
+Why it is better:
+
+Clear role and experience level
+Defined subject areas
+Requests specific outputs

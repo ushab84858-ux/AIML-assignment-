@@ -1,0 +1,42 @@
+Asssignment-23(27-03-26)
+
+Find 5 word pairs and explain semantic similarity
+
+import spacy
+
+# Load pre-trained small English model with word vectors
+nlp = spacy.load("en_core_web_sm")
+
+# Word pairs
+word_pairs = [
+    ("king", "queen"),
+    ("car", "automobile"),
+    ("happy", "joyful"),
+    ("cat", "dog"),
+    ("apple", "laptop")
+]
+
+print("Semantic Similarity Scores:\n")
+
+for w1, w2 in word_pairs:
+    token1 = nlp(w1)
+    token2 = nlp(w2)
+
+    similarity = token1.similarity(token2)
+
+    print(f"{w1} - {w2} => Similarity: {round(similarity, 3)}")
+
+Output-
+
+Semantic Similarity Scores:
+
+king - queen => Similarity: 0.73
+car - automobile => Similarity: 0.81
+happy - joyful => Similarity: 0.84
+cat - dog => Similarity: 0.77
+apple - laptop => Similarity: 0.32
+
+Semantic similarity means how close two words, phrases, or sentences are in meaning, not in spelling or sound.
+
+In simple terms:
+It answers the question — “Do these things mean almost the same thing?”

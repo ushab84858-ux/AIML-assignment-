@@ -1,0 +1,68 @@
+Assignment-8(28-02-26)
+
+ Create bar chart, pie chart, histogram and write a short data story explaining trends
+
+import matplotlib.pyplot as plt
+
+# Sample dataset (Student marks)
+students = ["Asha", "Rahul", "Meena", "Kiran", "Divya"]
+marks = [85, 92, 78, 88, 95]
+
+subjects = ["Math", "Science", "English"]
+avg_scores = [87, 85, 84]
+
+grades = ["A+", "A", "B", "C"]
+grade_counts = [2, 2, 1, 0]
+
+# ---------------- BAR CHART ----------------
+plt.figure(figsize=(6,4))
+plt.bar(students, marks, color="skyblue")
+plt.title("Student Marks - Bar Chart")
+plt.xlabel("Students")
+plt.ylabel("Marks")
+plt.show()
+
+# ---------------- PIE CHART ----------------
+plt.figure(figsize=(5,5))
+plt.pie(avg_scores, labels=subjects, autopct="%1.1f%%")
+plt.title("Subject-wise Average Distribution")
+plt.show()
+
+# ---------------- HISTOGRAM ----------------
+plt.figure(figsize=(6,4))
+plt.hist(marks, bins=5, color="orange", edgecolor="black")
+plt.title("Distribution of Student Marks")
+plt.xlabel("Marks Range")
+plt.ylabel("Frequency")
+plt.show()
+
+# ---------------- DATA STORY ----------------
+print("----- Data Story -----")
+print("1. Divya has the highest score, showing strong academic performance.")
+print("2. Meena has the lowest score, indicating need for improvement.")
+print("3. Science contributes the highest share in subject averages.")
+print("4. Most students score between 80–95, showing overall strong class performance.")
+print("5. Grade distribution shows majority students fall in A and A+ category.")
+
+
+output-
+
+----- Data Story -----
+
+1. Divya has the highest score, showing strong academic performance.
+2. Meena has the lowest score, indicating need for improvement.
+3. Science contributes the highest share in subject averages.
+4. Most students score between 80–95, showing overall strong class performance.
+5. Grade distribution shows majority students fall in A and A+ category.
+
+
+
+
+
+
+
+
+
+
+
+

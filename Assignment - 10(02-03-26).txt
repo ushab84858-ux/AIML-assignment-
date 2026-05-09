@@ -1,0 +1,44 @@
+Assignment - 10(02-03-26)
+
+Suggest ML problems in college, healthcare, shopping and describe input → output
+
+1. College / Education
+Student Performance Prediction
+Input: Attendance, assignment scores, internal marks, study hours, participation
+Output: Final grade (A/B/C/Fail) or predicted percentage
+Use: Identify students who need academic support early
+Course Recommendation System
+Input: Student interests, past grades, completed courses
+Output: Suggested next courses or electives
+Use: Personalized academic planning
+Exam Result Prediction
+Input: Previous exam scores, preparation time, difficulty level
+Output: Predicted exam score
+Use: Performance forecasting
+2. Healthcare
+Disease Prediction (e.g., Diabetes)
+Input: Age, BMI, glucose level, blood pressure, lifestyle factors
+Output: Disease risk (Yes/No or probability score)
+Use: Early diagnosis and prevention
+Medical Image Detection
+Input: X-ray / MRI / CT scan images
+Output: Disease classification (e.g., tumor / no tumor)
+Use: Automated diagnostic support
+Patient Readmission Prediction
+Input: Medical history, previous hospitalization, treatment details
+Output: Likelihood of readmission (High/Low risk)
+Use: Hospital resource planning
+3. Shopping / E-commerce
+Product Recommendation System
+Input: Purchase history, browsing behavior, ratings, clicks
+Output: Recommended products
+Use: Personalized shopping experience
+(Used by platforms like Amazon)
+Demand Forecasting
+Input: Past sales, season, discounts, trends
+Output: Predicted product demand (units)
+Use: Inventory management
+Customer Churn Prediction
+Input: Purchase frequency, complaints, engagement level
+Output: Likelihood of customer leaving (Yes/No)
+Use: Customer retention strategies

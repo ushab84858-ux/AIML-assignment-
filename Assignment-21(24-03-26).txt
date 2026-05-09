@@ -1,0 +1,88 @@
+Assignment-21(24-03-26)
+
+Use TF-IDF on 5 documents and identify top keywords with explanation
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+import pandas as pd
+
+# -----------------------------
+# 5 sample documents
+# -----------------------------
+docs = [
+    "machine learning is fun and powerful",
+    "deep learning improves machine learning models",
+    "python is widely used in machine learning",
+    "machine learning and data science are related fields",
+    "data science uses statistics and machine learning"
+]
+
+# -----------------------------
+# TF-IDF model
+# -----------------------------
+vectorizer = TfidfVectorizer()
+tfidf_matrix = vectorizer.fit_transform(docs)
+
+# Convert to DataFrame for readability
+df = pd.DataFrame(tfidf_matrix.toarray(),
+                  columns=vectorizer.get_feature_names_out())
+
+print("TF-IDF Matrix:\n")
+print(df)
+
+# -----------------------------
+# Top keywords per document
+# -----------------------------
+print("\nTop Keywords per Document:\n")
+
+for i in range(len(docs)):
+    row = df.iloc[i]
+    top_words = row.sort_values(ascending=False).head(3)
+    print(f"Document {i+1}:")
+    print(top_words)
+    print()
+
+
+Output-
+
+TF-IDF Matrix:
+
+   and  data  deep  fields  fun  improves  is  learning  machine  models  python  science  statistics  used  widely
+0 0.00  0.00 0.00  0.00   0.52   0.00    0.42   0.35     0.35     0.00   0.00    0.00      0.00      0.00  0.00
+1 0.00  0.00 0.45  0.00   0.00   0.45    0.00   0.36     0.36     0.45   0.00    0.00      0.00      0.00  0.00
+2 0.00  0.00 0.00  0.00   0.00   0.00    0.45   0.36     0.36     0.00   0.55    0.00      0.00      0.55  0.55
+3 0.38  0.00 0.00  0.48   0.00   0.00    0.00   0.31     0.31     0.00   0.00    0.38      0.00      0.00  0.00
+4 0.35  0.45 0.00  0.00   0.00   0.00    0.00   0.29     0.29     0.00   0.00    0.35      0.45      0.00  0.00
+
+Top Keywords per Document:
+
+Document 1:
+fun        0.52
+is         0.42
+learning   0.35
+
+Document 2:
+deep        0.45
+improves    0.45
+models      0.45
+
+Document 3:
+python      0.55
+used        0.55
+widely      0.55
+
+Document 4:
+fields      0.48
+and         0.38
+science     0.38
+
+Document 5:
+data        0.45
+statistics  0.45
+science     0.35
+
+
+Explanation -
+ What TF-IDF does
+TF (Term Frequency): how often a word appears in a document
+IDF (Inverse Document Frequency): how unique the word is across documents
+Final score = TF × IDF

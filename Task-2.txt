@@ -1,0 +1,33 @@
+Task-2
+
+create a shopping cart using it and remove one item to print total item
+
+# Shopping Cart Program
+
+cart = []
+
+# Add items
+cart.append("Milk")
+cart.append("Bread")
+cart.append("Eggs")
+cart.append("Rice")
+
+print("Shopping Cart:", cart)
+
+# Remove one item
+cart.remove("Eggs")
+
+print("\nAfter Removing an Item:")
+print("Shopping Cart:", cart)
+
+# Print total number of items
+print("\nTotal Items in Cart:", len(cart))
+
+Output-
+
+Shopping Cart: ['Milk', 'Bread', 'Eggs', 'Rice']
+
+After Removing an Item:
+Shopping Cart: ['Milk', 'Bread', 'Rice']
+
+Total Items in Cart: 3

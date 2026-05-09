@@ -1,0 +1,25 @@
+AAssignment-29 (11-04-26)
+
+List 5 uses of face/object detection and design one solution
+
+real-world uses of face/object detection
+Phone face unlock systems
+    Smartphones use face detection to recognize the user and unlock securely.
+Surveillance and security systems
+    Cameras in public places detect faces or suspicious objects for security monitoring.
+Self-driving cars
+    Vehicles detect pedestrians, traffic signs, other vehicles, and obstacles to navigate safely.
+Medical imaging
+    Object detection helps identify tumors, fractures, or anomalies in X-rays and MRI scans.
+Retail analytics
+    Stores detect customer movement, footfall, and product interaction to improve layout and sales.
+
+
+for frame in video_stream:
+    faces = detect_faces(frame)
+
+    for face in faces:
+        encoding = get_face_encoding(face)
+
+        if match_with_database(encoding):
+            mark_attendance(student_id, time)

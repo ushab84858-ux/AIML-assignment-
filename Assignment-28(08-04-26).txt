@@ -1,0 +1,43 @@
+Assignment-28(08-04-26)
+
+Use OpenCV to grayscale, blur, detect edges and show before/after
+
+import cv2
+
+# Load image
+img = cv2.imread("image.jpg")
+
+# Safety check
+if img is None:
+    print("Error: Image not found. Check file path.")
+    exit()
+
+# Resize for consistent display
+img = cv2.resize(img, (500, 400))
+
+# 1. Grayscale
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 2. Blur
+blur = cv2.GaussianBlur(img, (7, 7), 0)
+
+# 3. Edge detection
+edges = cv2.Canny(gray, 100, 200)
+
+# Show images
+cv2.imshow("Original Image", img)
+cv2.imshow("Grayscale Image", gray)
+cv2.imshow("Blurred Image", blur)
+cv2.imshow("Edge Detection", edges)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+Visual Intuition
+
+Imagine the transformation like this:
+
+Original → Full photo
+Grayscale → Pencil sketch shading
+Blur → Soft focus photo
+Edges → Outline drawing

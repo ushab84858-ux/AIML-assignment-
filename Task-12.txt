@@ -1,0 +1,38 @@
+Task-12
+
+vector of one word
+5 most similar words for any chosen word 
+expected outcomes: understand how embedding are learned from context 
+sentences = [
+    ["i", "love", "playing", "football", "with", "friends"],
+    ["cricket", "is", "my", "favorite", "sport"],
+    ["basketball", "and", "football", "are", "popular", "sports"],
+    ["college", "life", "is", "full", "of", "stress", "and", "fun"],
+    ["friends", "make", "college", "life", "enjoyable"],
+    ["i", "enjoy", "eating", "pizza", "and", "burger"],
+    ["food", "like", "biryani", "and", "sushi", "is", "delicious"],
+    ["movies", "with", "good", "story", "are", "very", "interesting"],
+    ["action", "movies", "and", "sports", "both", "are", "exciting"],
+    ["studying", "in", "college", "can", "be", "tough"]
+]
+from gensim.models import Word2Vec
+
+# Train model
+model = Word2Vec(
+    sentences=sentences,
+    vector_size=50,
+    window=3,
+    min_count=1,
+    workers=1
+)
+
+word = "football"
+vector = model.wv[word]
+
+print("Vector for 'football':")
+print(vector)
+similar_words = model.wv.most_similar("football", topn=5)
+
+print("\n5 Most Similar Words to 'football':")
+for word, score in similar_words:
+    print(word, ":", score)

@@ -1,0 +1,52 @@
+Task-4
+
+create line plot for revenue trend create scatter plot btw marketing profit, create correlation map, write insights from your graphs 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Sample dataset
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "Revenue": [5000, 7000, 8000, 7500, 9000, 11000],
+    "Marketing": [1000, 1200, 1500, 1300, 1700, 2000],
+    "Profit": [1200, 1800, 2200, 2100, 2600, 3200]
+}
+
+df = pd.DataFrame(data)
+
+# -------------------------------
+# 1. Line Plot for Revenue Trend
+# -------------------------------
+
+plt.figure(figsize=(8, 5))
+plt.plot(df["Month"], df["Revenue"], marker='o', color='blue')
+plt.title("Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Revenue")
+plt.grid(True)
+plt.show()
+
+# -------------------------------
+# 2. Scatter Plot: Marketing vs Profit
+# -------------------------------
+
+plt.figure(figsize=(6, 5))
+plt.scatter(df["Marketing"], df["Profit"], color='green')
+plt.title("Marketing vs Profit")
+plt.xlabel("Marketing Spend")
+plt.ylabel("Profit")
+plt.show()
+
+# -------------------------------
+# 3. Correlation Heatmap
+# -------------------------------
+
+plt.figure(figsize=(6, 4))
+sns.heatmap(df[["Revenue", "Marketing", "Profit"]].corr(),
+            annot=True,
+            cmap="coolwarm")
+
+plt.title("Correlation Heatmap")
+plt.show()

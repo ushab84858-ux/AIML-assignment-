@@ -1,0 +1,31 @@
+Assignment-3(12-02-26)
+
+Build a Python program that takes name, age, hobby and prints a personalized message while categorizing age using conditionals
+
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+hobby = input("Enter your hobby: ")
+
+if age < 13:
+    category = "Child"
+elif age < 20:
+    category = "Teenager"
+elif age < 60:
+    category = "Adult"
+else:
+    category = "Senior Citizen"
+
+print("\n----- Personalized Message -----")
+print("Hello,", name + "!")
+print("You are an", category + ".")
+print("Your hobby is", hobby + ".", "That sounds interesting!")
+
+output - 
+Enter your name:  usha
+Enter your age:  21
+Enter your hobby:  badminton 
+
+----- Personalized Message -----
+Hello, usha!
+You are an Adult.
+Your hobby is badminton . That sounds interesting!

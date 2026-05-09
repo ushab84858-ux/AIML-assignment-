@@ -1,0 +1,107 @@
+Assignment-26(03-04-26)
+
+Build a chatbot, fake news detector, or keyword extractorSimple Chatbot (Rule-Based)
+
+This is a basic chatbot that responds using keyword matching.
+
+Idea
+If user input contains certain keywords, return a predefined response
+
+program-
+
+def chatbot(user_input):
+    user_input = user_input.lower()
+
+    if "hello" in user_input or "hi" in user_input:
+        return "Hello! How can I help you today?"
+
+    elif "price" in user_input:
+        return "Can you specify which product you are asking about?"
+
+    elif "bye" in user_input:
+        return "Goodbye! Have a great day."
+
+    else:
+        return "Sorry, I didn't understand that. Can you rephrase?"
+
+# Test
+while True:
+    msg = input("You: ")
+    print("Bot:", chatbot(msg))
+    if "bye" in msg.lower():
+        break
+
+
+Fake News Detector (Simple ML Baseline)
+
+This is a basic classifier using TF-IDF + Logistic Regression.
+
+Idea
+Convert text into features
+Train model to classify “FAKE” or “REAL”
+Python example
+ 
+program 
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+# Sample dataset format:
+# df = pd.read_csv("news.csv")  # columns: text, label (FAKE/REAL)
+
+data = {
+    "text": [
+        "Government passes new education reform",
+        "Aliens landed in India yesterday",
+        "Stock market hits record high",
+        "Cure for cancer found in kitchen spice"
+    ],
+    "label": ["REAL", "FAKE", "REAL", "FAKE"]
+}
+
+df = pd.DataFrame(data)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    df["text"], df["label"], test_size=0.2
+)
+
+vectorizer = TfidfVectorizer()
+X_train_vec = vectorizer.fit_transform(X_train)
+X_test_vec = vectorizer.transform(X_test)
+
+model = LogisticRegression()
+model.fit(X_train_vec, y_train)
+
+def predict_news(text):
+    vec = vectorizer.transform([text])
+    return model.predict(vec)[0]
+
+# Test
+print(predict_news("Scientists discover new planet"))
+print(predict_news("Celebrity becomes president of Mars"))
+
+Keyword Extractor (Frequency-Based)
+Idea
+Remove stopwords
+Count word frequency
+Return most important words
+
+from collections import Counter
+import re
+
+stopwords = set(["the", "is", "and", "to", "a", "in", "of", "for", "on"])
+
+def extract_keywords(text, top_n=5):
+    words = re.findall(r"\w+", text.lower())
+    filtered = [w for w in words if w not in stopwords]
+    freq = Counter(filtered)
+    return freq.most_common(top_n)
+
+# Test
+text = "Machine learning is a branch of artificial intelligence and data science"
+print(extract_keywords(text))
+
+Output -
+[('machine', 1), ('learning', 1), ('branch', 1), ('artificial', 1), ('intelligence', 1)]

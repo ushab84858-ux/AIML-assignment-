@@ -1,0 +1,48 @@
+Task-13 
+build:"ai study  assistant"
+features: user enters topic ' API RETURNS EXPLATION 
+
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+# ----------------------------
+# Simple knowledge base (AI simulation)
+# ----------------------------
+knowledge_base = {
+    "ai": "Artificial Intelligence is the simulation of human intelligence in machines.",
+    "machine learning": "Machine Learning is a branch of AI that allows systems to learn from data.",
+    "nlp": "Natural Language Processing helps computers understand human language.",
+    "python": "Python is a popular programming language used in AI, web development, and data science.",
+    "data science": "Data Science is the field of extracting insights from data using statistics and machine learning."
+}
+
+# ----------------------------
+# API endpoint
+# ----------------------------
+@app.route('/explain', methods=['GET'])
+def explain_topic():
+    topic = request.args.get('topic', '').lower()
+
+    if topic in knowledge_base:
+        return jsonify({
+            "topic": topic,
+            "explanation": knowledge_base[topic]
+        })
+    else:
+        return jsonify({
+            "topic": topic,
+            "explanation": "Sorry, explanation not available for this topic."
+        })
+
+# ----------------------------
+# Run server
+# ----------------------------
+if __name__ == '__main__':
+    app.run(debug=True)
+
+Output
+{
+  "topic": "ai",
+  "explanation": "Artificial Intelligence is the simulation of human intelligence in machines."
+}

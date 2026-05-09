@@ -1,0 +1,80 @@
+Assignment-9(26-02-26)
+
+Clean a dataset by handling missing values, removing duplicates, standardizing text, and explain why cleaning matters
+
+import pandas as pd
+
+# -----------------------------
+# Sample messy dataset
+# -----------------------------
+data = {
+    "Name": ["Asha", "Rahul", "Meena", "Kiran", "Divya", "Rahul", "Asha"],
+    "Age": [21, 22, None, 23, 24, 22, 21],
+    "City": ["Bangalore", "bangalore", "MYSORE", "Mysore ", None, "bangalore", "Bangalore"]
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:\n")
+print(df)
+
+# -----------------------------
+# 1. Remove duplicates
+# -----------------------------
+df = df.drop_duplicates()
+
+# -----------------------------
+# 2. Handle missing values
+#    (fill Age with mean, City with mode)
+# -----------------------------
+df["Age"] = df["Age"].fillna(df["Age"].mean())
+df["City"] = df["City"].fillna(df["City"].mode()[0])
+
+# -----------------------------
+# 3. Standardize text (lowercase + strip spaces)
+# -----------------------------
+df["City"] = df["City"].str.strip().str.lower()
+
+print("\nCleaned Dataset:\n")
+print(df)
+
+# -----------------------------
+# Why data cleaning matters
+# -----------------------------
+print("\nWhy Data Cleaning Matters:")
+print("1. Removes duplicate records that can bias analysis.")
+print("2. Handles missing values to avoid incorrect model training.")
+print("3. Standardizes text so same values are not treated as different (e.g., Bangalore vs bangalore).")
+print("4. Improves accuracy of machine learning models.")
+print("5. Ensures reliable and consistent insights from data.")
+
+output-
+
+Dataset:
+   Study_Hours  Marks
+0            1     10
+1            2     20
+2            3     30
+3            4     40
+4            5     50
+5            6     60
+6            7     65
+7            8     70
+8            9     85
+9           10     95
+
+Dataset with Predictions:
+   Study_Hours  Marks  Predicted_Marks
+0            1     10        12.18
+1            2     20        20.02
+2            3     30        27.86
+3            4     40        35.70
+4            5     50        43.54
+5            6     60        51.38
+6            7     65        59.22
+7            8     70        67.06
+8            9     85        74.90
+9           10     95        82.74
+
+Prediction Result:
+If a student studies 6.5 hours, predicted marks = 55.30

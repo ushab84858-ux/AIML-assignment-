@@ -1,0 +1,89 @@
+Task-14
+
+build smarter text generator 
+add: sentence input from user 
+better  prediction logic 
+generate 10 word sentence
+
+import random
+from collections import defaultdict, Counter
+
+class SmartTextGenerator:
+    def __init__(self):
+        # store word -> next word frequency
+        self.model = defaultdict(Counter)
+
+    # ----------------------------
+    # Train using user sentence
+    # ----------------------------
+    def train(self, sentence):
+        words = sentence.lower().split()
+
+        for i in range(len(words) - 1):
+            current_word = words[i]
+            next_word = words[i + 1]
+            self.model[current_word][next_word] += 1
+
+    # ----------------------------
+    # Weighted random selection
+    # ----------------------------
+    def weighted_choice(self, counter):
+        words = list(counter.keys())
+        weights = list(counter.values())
+        return random.choices(words, weights=weights)[0]
+
+    # ----------------------------
+    # Generate sentence (10 words)
+    # ----------------------------
+    def generate(self, start_word, length=10):
+        start_word = start_word.lower()
+
+        if start_word not in self.model:
+            return "Start word not found in training data."
+
+        word = start_word
+        sentence = [word]
+
+        for _ in range(length - 1):
+            if word not in self.model:
+                break
+
+            next_word = self.weighted_choice(self.model[word])
+            sentence.append(next_word)
+            word = next_word
+
+        return " ".join(sentence)
+
+
+# ----------------------------
+# USER INPUT (training data)
+# ----------------------------
+print("Enter training sentence:")
+user_sentence = input("> ")
+
+print("\nEnter start word:")
+start = input("> ")
+
+# ----------------------------
+# Train model
+# ----------------------------
+generator = SmartTextGenerator()
+generator.train(user_sentence)
+
+# ----------------------------
+# Generate 10-word sentence
+# ----------------------------
+print("\nGenerated Sentence:\n")
+print(generator.generate(start, 10))
+
+Output-
+
+Enter training sentence:
+I love artificial intelligence and machine learning because machine learning is powerful
+
+Enter start word:
+machine
+
+Output:
+machine learning is powerful artificial intelligence and machine learning because machine
+

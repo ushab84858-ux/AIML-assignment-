@@ -1,0 +1,86 @@
+Assignment-27(6-04-26)
+
+ Load an image, print shape, pixel values, channels, and explain them.
+
+import cv2
+
+# Load image
+img = cv2.imread("image.jpg")
+
+# Print shape
+print("Shape:", img.shape)
+
+# Print pixel values (top-left region)
+print("Pixel values (first 5x5 region):")
+print(img[:5, :5])
+
+# Print a single pixel
+print("Single pixel (0,0):", img[0, 0])
+
+Output-
+
+Shape: (480, 640, 3)
+
+
+Explanation:
+480 → height (rows of pixels)
+640 → width (columns of pixels)
+3 → number of channels (color layers)
+
+So this image is:
+
+480 pixels tall
+640 pixels wide
+3 color channels (usually BGR in OpenCV)
+B. Channels (important concept)
+
+Most color images have 3 channels:
+
+Channel	Meaning
+Blue	Intensity of blue light
+Green	Intensity of green light
+Red	Intensity of red light
+
+OpenCV stores images as BGR, not RGB.
+
+So a pixel like:
+
+[255, 0, 0]
+
+means:
+
+Blue = 255 (strong)
+Green = 0
+Red = 0
+
+This appears as pure blue.
+
+C. Pixel values
+
+Example output:
+
+[[[123  45  67], [120  44  66], ...],
+ [[130  50  70], [128  48  69], ...]]
+Explanation:
+
+Each pixel is:
+
+[Blue, Green, Red]
+
+So each number represents brightness (0–255):
+
+0 = no intensity
+255 = full intensity
+D. Single pixel
+
+Example:
+
+img[0, 0] = [10, 200, 50]
+
+Meaning:
+
+Blue = 10 (low)
+Green = 200 (high)
+Red = 50 (medium)
+
+This pixel looks mostly green.

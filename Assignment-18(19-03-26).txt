@@ -1,0 +1,74 @@
+Assignment-18(19-03-26)
+
+
+Submit a 1-page proposal with problem, dataset, algorithm, expected output
+
+Title: Customer Segmentation for a Mall Using K-Means Clustering
+1. Problem Statement
+
+Malls often serve thousands of customers with different income levels and spending behaviors. However, marketing strategies are usually generic, leading to inefficient promotions and low customer engagement.
+
+The goal of this project is to segment mall customers into meaningful groups based on their income and spending patterns so that businesses can design targeted marketing strategies and improve sales.
+
+2. Dataset Description
+
+We will use a Mall Customer Dataset containing customer demographic and behavioral data.
+
+Key Features:
+CustomerID (Unique identifier)
+Age (Optional feature)
+Annual Income (in thousands)
+Spending Score (0–100, indicating purchasing behavior)
+Sample Dataset:
+CustomerID	Annual Income	Spending Score
+1	15	39
+2	16	81
+3	17	6
+4	18	77
+5	85	82
+3. Algorithm Used
+K-Means Clustering (Unsupervised Learning)
+
+K-Means groups similar data points into clusters based on distance.
+
+Steps:
+Select number of clusters (K = 3)
+Initialize cluster centroids
+Assign each customer to nearest centroid
+Recalculate centroids
+Repeat until convergence
+Tools:
+Python
+pandas for data handling
+scikit-learn for KMeans
+matplotlib for visualization
+4. Expected Output
+A. Cluster Formation
+
+Customers will be grouped into 3 clusters:
+
+Cluster 1: Low income, low spending
+Cluster 2: High income, high spending
+Cluster 3: Moderate income or irregular spending
+B. Visualization
+
+A 2D scatter plot will show:
+
+X-axis: Annual Income
+Y-axis: Spending Score
+Color-coded clusters for each customer group
+C. Business Insights
+Low-income customers respond better to discounts and offers
+High-income customers are premium buyers and should be targeted with luxury products
+Moderate customers can be converted into high spenders using personalized promotions
+5. Outcome
+
+The system will help malls:
+
+Understand customer behavior
+Improve marketing efficiency
+Increase sales through targeted strategies
+Enhance customer satisfaction
+Conclusion
+
+K-Means clustering provides an effective way to segment customers based on behavior patterns, enabling data-driven business decisions in retail environments like malls.

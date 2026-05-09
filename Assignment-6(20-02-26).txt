@@ -1,0 +1,42 @@
+Assignment-6(20-02-26)
+
+Compare Python lists vs NumPy arrays with 1M numbers, measure execution time, write 3 observations
+
+import time
+
+python_list = list(range(1_000_000))
+
+import numpy as np
+numpy_array = np.arange(1_000_000)
+
+start = time.time()
+python_result = [x * 2 for x in python_list]
+end = time.time()
+python_time = end - start
+
+start = time.time()
+numpy_result = numpy_array * 2
+end = time.time()
+numpy_time = end - start
+
+# Results
+print("Execution Time Comparison\n")
+print("Python List Time:", round(python_time, 5), "seconds")
+print("NumPy Array Time:", round(numpy_time, 5), "seconds")
+
+# Observations
+print("\nObservations:")
+print("1. NumPy is significantly faster than Python lists for large data.")
+print("2. Python lists use more memory and are slower due to element-wise looping.")
+print("3. NumPy uses optimized C-based operations, making it efficient for numerical computing.")
+
+output-
+Execution Time Comparison
+
+Python List Time: 0.1731 seconds
+NumPy Array Time: 0.007 seconds
+
+Observations:
+1. NumPy is significantly faster than Python lists for large data.
+2. Python lists use more memory and are slower due to element-wise looping.
+3. NumPy uses optimized C-based operations, making it efficient for numerical computing.

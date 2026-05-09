@@ -1,0 +1,21 @@
+Assginment-1(7-02-26)
+
+Create a strong code for password authentication using python
+
+correct_username = "admin"
+correct_password = "12345"
+
+# User input
+username = input("Enter Username: ")
+password = input("Enter Password: ")
+
+# Check authentication
+if username == correct_username and password == correct_password:
+    print("Login Successful")
+else:
+    print("valid Username or Password")
+
+
+output - Enter Username:  admin
+         Enter Password:  12345
+         Login Successful

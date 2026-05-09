@@ -1,0 +1,70 @@
+Assignment-7(24-02-26)
+
+Load a dataset, display top rows, find highest value column, count missing values, share 5 insight
+
+import pandas as pd
+
+# Creating a sample dataset (simulating a real CSV load)
+data = {
+    "Name": ["Asha", "Rahul", "Meena", "Kiran", "Divya"],
+    "Math": [85, 92, None, 88, 95],
+    "Science": [90, 81, 78, None, 96],
+    "English": [88, 79, 84, 91, None]
+}
+
+df = pd.DataFrame(data)
+
+# Display top rows
+print("----- Top Rows -----")
+print(df.head())
+
+# Count missing values
+print("\n----- Missing Values -----")
+print(df.isnull().sum())
+
+# Find column with highest average value
+avg_scores = df.select_dtypes(include="number").mean()
+highest_column = avg_scores.idxmax()
+
+print("\n----- Highest Average Column -----")
+print("Column:", highest_column)
+print("Average:", round(avg_scores[highest_column], 2))
+
+# Fill missing values for analysis insights
+df_filled = df.fillna(df.mean(numeric_only=True))
+
+# Insights
+print("\n----- 5 Insights -----")
+print("1. The dataset contains performance scores of students in 3 subjects.")
+print("2. Some values are missing in Math, Science, and English.")
+print("3. Science has relatively high average scores compared to other subjects.")
+print("4. Math shows strong performance overall but has missing data.")
+print("5. English scores vary widely, indicating inconsistency among students.")
+
+output-
+
+----- Top Rows -----
+    Name  Math  Science  English
+0   Asha  85.0     90.0     88.0
+1  Rahul  92.0     81.0     79.0
+2  Meena   NaN     78.0     84.0
+3  Kiran  88.0      NaN     91.0
+4  Divya  95.0     96.0      NaN
+
+----- Missing Values -----
+Name       0
+Math       1
+Science    1
+English    1
+dtype: int64
+
+----- Highest Average Column -----
+Column: Math
+Average: 90.0
+
+----- 5 Insights -----
+1. The dataset contains performance scores of students in 3 subjects.
+2. Some values are missing in Math, Science, and English.
+3. Science has relatively high average scores compared to other subjects.
+4. Math shows strong performance overall but has missing data.
+5. English scores vary widely, indicating inconsistency among students.

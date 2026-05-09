@@ -1,0 +1,60 @@
+Assignment-20(21-03-26)
+
+Write code to remove punctuation, lowercase text, remove stopwords and test itimport re
+import string
+
+# Sample messy text
+text = "OMG!!! This APP is sooo GOOD 😂😂. I can't believe it, it's AMAZING work!!!"
+
+print("Original Text:")
+print(text)
+
+# -----------------------------
+# 1. Lowercasing
+# -----------------------------
+text = text.lower()
+
+# -----------------------------
+# 2. Remove punctuation
+# -----------------------------
+text = text.translate(str.maketrans("", "", string.punctuation))
+
+# -----------------------------
+# 3. Remove emojis (basic approach using regex)
+# -----------------------------
+text = re.sub(r'[^\x00-\x7F]+', '', text)
+
+# -----------------------------
+# 4. Remove stopwords (simple custom list)
+# -----------------------------
+stopwords = ["is", "it", "this", "i", "a", "the", "and", "to", "in", "that", "it's"]
+
+words = text.split()
+filtered_words = [word for word in words if word not in stopwords]
+
+clean_text = " ".join(filtered_words)
+
+print("\nCleaned Text:")
+print(clean_text)
+
+# -----------------------------
+# Test output explanation
+# -----------------------------
+print("\nSteps Applied:")
+print("1. Converted to lowercase")
+print("2. Removed punctuation")
+print("3. Removed emojis")
+print("4. Removed stopwords")
+
+Output-
+Original Text:
+OMG!!! This APP is sooo GOOD 😂😂. I can't believe it, it's AMAZING work!!!
+
+Cleaned Text:
+omg this app sooo good cant believe amazing work
+
+Steps Applied:
+1. Converted to lowercase
+2. Removed punctuation
+3. Removed emojis
+4. Removed stopwords

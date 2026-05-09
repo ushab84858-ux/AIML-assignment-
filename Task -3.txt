@@ -1,0 +1,84 @@
+Task -3 
+
+you are given a csv file containing name,maths, science ,english, department requirement : read csv file add new column ,total,add a column avg, find top 3 students based on total department write average marks , students scoring above 75 in all subjects handle missing values if any
+
+import pandas as pd
+
+# Read CSV file
+# Example file name: students.csv
+df = pd.read_csv("students.csv")
+
+# Display original data
+print("Original Data:\n")
+print(df)
+
+# Handle missing values
+# Fill missing subject marks with 0
+df["maths"] = df["maths"].fillna(0)
+df["science"] = df["science"].fillna(0)
+df["english"] = df["english"].fillna(0)
+
+# Add Total column
+df["total"] = df["maths"] + df["science"] + df["english"]
+
+# Add Average column
+df["avg"] = df["total"] / 3
+
+# Top 3 students based on total
+top3 = df.sort_values(by="total", ascending=False).head(3)
+
+print("\nTop 3 Students:\n")
+print(top3[["name", "total"]])
+
+# Department-wise average marks
+dept_avg = df.groupby("department")[["maths", "science", "english"]].mean()
+
+print("\nDepartment-wise Average Marks:\n")
+print(dept_avg)
+
+# Students scoring above 75 in all subjects
+high_scorers = df[
+    (df["maths"] > 75) &
+    (df["science"] > 75) &
+    (df["english"] > 75)
+]
+
+print("\nStudents Scoring Above 75 in All Subjects:\n")
+print(high_scorers[["name", "maths", "science", "english"]])
+
+# Final updated dataframe
+print("\nUpdated DataFrame:\n")
+print(df)
+
+name,maths,science,english,department
+Amit,85,90,88,CSE
+Riya,78,82,80,ECE
+John,92,95,91,CSE
+Sara,70,,75,MECH
+David,88,84,79,ECE
+
+output - 
+Top 3 Students:
+
+    name  total
+2   John   278
+0   Amit   263
+4  David   251
+
+
+Department-wise Average Marks:
+
+            maths  science  english
+department
+CSE          88.5     92.5     89.5
+ECE          83.0     83.0     79.5
+MECH         70.0      0.0     75.0
+
+
+Students Scoring Above 75 in All Subjects:
+
+    name  maths  science  english
+0   Amit     85     90.0       88
+1   Riya     78     82.0       80
+2   John     92     95.0       91
+4  David     88     84.0       79

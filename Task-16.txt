@@ -1,0 +1,94 @@
+Task-16
+
+build smart agent 
+extend current agent 
+add: weather API tool 
+file reader tool 
+input::"check weather in banglore"
+
+import requests
+import os
+
+# ----------------------------
+# 🌦️ Weather Tool (Open-Meteo API - free, no key needed)
+# ----------------------------
+def get_weather(city):
+    # For simplicity, we map Bangalore manually (lat/lon)
+    locations = {
+        "bangalore": (12.9716, 77.5946),
+        "bengaluru": (12.9716, 77.5946)
+    }
+
+    city = city.lower()
+
+    if city not in locations:
+        return "Weather data not available for this city."
+
+    lat, lon = locations[city]
+
+    url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true"
+
+    response = requests.get(url)
+    data = response.json()
+
+    weather = data["current_weather"]
+
+    return f"Temperature: {weather['temperature']}°C, Wind Speed: {weather['windspeed']} km/h"
+
+
+# ----------------------------
+# 📄 File Reader Tool
+# ----------------------------
+def read_file(filename):
+    if not os.path.exists(filename):
+        return "File not found."
+
+    with open(filename, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    return content[:300] + "..."  # limit output
+
+
+# ----------------------------
+# 🤖 Smart Agent (Intent Detector)
+# ----------------------------
+def agent(user_input):
+    user_input = user_input.lower()
+
+    # 🌦️ Weather intent
+    if "weather" in user_input:
+        city = "bangalore"  # default extraction (simple version)
+        if "bangalore" in user_input or "bengaluru" in user_input:
+            city = "bangalore"
+        return get_weather(city)
+
+    # 📄 File reading intent
+    elif "read file" in user_input:
+        filename = input("Enter file name: ")
+        return read_file(filename)
+
+    # ❓ Default response
+    else:
+        return "I can help with weather info or reading files."
+
+
+# ----------------------------
+# 🧪 Run Agent
+# ----------------------------
+print("🤖 Smart Agent Started (type 'exit' to stop)\n")
+
+while True:
+    query = input("You: ")
+
+    if query.lower() == "exit":
+        print("Agent stopped.")
+        break
+
+    response = agent(query)
+    print("Agent:", response)
+
+Output-
+
+Enter file name: notes.txt
+Output:
+Agent: This is your file content preview...

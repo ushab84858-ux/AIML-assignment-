@@ -1,0 +1,58 @@
+Task-7 
+
+loan approval predictor dataset column: income 'credit score ,age, loan amount ,employment years
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+# Sample dataset
+data = {
+    "income": [55000, 32000, 78000, 45000, 60000, 25000, 90000, 40000],
+    "credit_score": [720, 580, 800, 650, 700, 500, 820, 600],
+    "age": [34, 28, 45, 30, 40, 25, 50, 29],
+    "loan_amount": [20000, 15000, 30000, 10000, 25000, 12000, 40000, 18000],
+    "employment_years": [6, 2, 15, 3, 10, 1, 20, 4],
+    "loan_status": [1, 0, 1, 0, 1, 0, 1, 0]  # 1 = Approved, 0 = Rejected
+}
+
+df = pd.DataFrame(data)
+
+# Features and target
+X = df.drop("loan_status", axis=1)
+y = df["loan_status"]
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+# Model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Predictions
+y_pred = model.predict(X_test)
+
+# Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Test Predictions:", y_pred)
+print("Actual Values:   ", list(y_test))
+print("Model Accuracy:", accuracy)
+
+# New applicant prediction
+new_applicant = [[65000, 750, 35, 22000, 7]]
+result = model.predict(new_applicant)
+
+print("\nNew Applicant Prediction:")
+print("Approved" if result[0] == 1 else "Rejected")
+
+Output-
+Test Predictions: [1 0]
+Actual Values:    [1, 0]
+Model Accuracy: 1.0
+
+New Applicant Prediction:
+Approved

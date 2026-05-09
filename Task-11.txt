@@ -1,0 +1,19 @@
+Task-11
+
+create your own small dataset of atleast 15 sentences on topic likesports,food,movies,college life
+
+1. I love playing football with my friends after college.
+2. The pizza at that restaurant was absolutely delicious.
+3. This movie has an amazing storyline and great acting.
+4. College life is stressful but full of memorable experiences.
+5. Watching cricket on weekends is my favorite hobby.
+6. I enjoy homemade biryani more than fast food.
+7. The new action movie released this week is very exciting.
+8. Studying late at night before exams is really tough in college.
+9. Basketball is a great way to stay fit and active.
+10. I tried sushi for the first time and it was amazing.
+11. Romantic movies always make me emotional.
+12. College friends make the journey of education more fun.
+13. Football tournaments bring a lot of energy and excitement.
+14. Street food tastes better when shared with friends.
+15. College assignments and exams can be very challenging.

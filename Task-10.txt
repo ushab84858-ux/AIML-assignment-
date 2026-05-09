@@ -1,0 +1,45 @@
+Task-10
+
+build text preprocessing tool features input: "i am learning NLP and it is very exciting!!! " program should - convert to lowercase,remove punctuation ,tokenize text ,remove stopwords ,apply stemming output example :['learn','nlp','excit']
+
+import re
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+from nltk.stem import PorterStemmer
+
+# Download required NLTK resources (run once)
+nltk.download('punkt')
+nltk.download('stopwords')
+
+def preprocess_text(text):
+    # 1. Lowercase
+    text = text.lower()
+    
+    # 2. Remove punctuation
+    text = re.sub(r'[^\w\s]', '', text)
+    
+    # 3. Tokenize
+    tokens = word_tokenize(text)
+    
+    # 4. Remove stopwords
+    stop_words = set(stopwords.words('english'))
+    tokens = [word for word in tokens if word not in stop_words]
+    
+    # 5. Stemming
+    stemmer = PorterStemmer()
+    tokens = [stemmer.stem(word) for word in tokens]
+    
+    return tokens
+
+# Input text
+text = "i am learning NLP and it is very exciting!!!"
+
+# Process
+result = preprocess_text(text)
+
+print("Processed Output:", result)
+
+Output -
+
+Processed Output: ['learn', 'nlp', 'excit']
